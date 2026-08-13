@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14 August — From Shani 🇵🇰</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body{overflow-x:hidden;background:#06160f;color:#fff}
+.scene{min-height:100vh;position:relative;overflow:hidden;background:
+radial-gradient(circle at 50% 35%,#138c5c 0,#075c3d 30%,#04140d 72%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:42px 42px;opacity:.12}
+.flag{position:absolute;width:190px;height:120px;background:#087b4b;box-shadow:0 12px 35px #0005;transform:rotate(-5deg)}
+.flag:before{content:"";position:absolute;left:0;top:0;width:32%;height:100%;background:#fff}
+.flag:after{content:"☾  ★";position:absolute;left:35%;top:25%;font-size:46px;color:#fff;letter-spacing:3px}
+.f1{left:-30px;top:90px}.f2{right:-35px;top:160px;transform:rotate(6deg) scale(.75)}
+.wrap{width:min(900px,92%);margin:auto;position:relative;z-index:3;text-align:center;padding:45px 0 60px}
+.top{font-size:12px;letter-spacing:4px;font-weight:900;color:#b9e8d0;text-transform:uppercase}
+h1{font-size:clamp(48px,10vw,92px);line-height:.9;letter-spacing:-5px;margin:18px 0 8px}
+h1 span{color:#d8b957}.from{font-size:19px;color:#d5e9df;margin-bottom:30px}
+.card{max-width:520px;margin:auto;padding:28px 24px;border:1px solid #ffffff20;background:#ffffff0d;backdrop-filter:blur(12px);border-radius:24px;box-shadow:0 25px 80px #0004}
+.cake{font-size:72px;filter:drop-shadow(0 12px 18px #0005);margin:5px 0}
+.message{font-size:20px;line-height:1.55;color:#e9f6ef}
+button{border:0;border-radius:999px;padding:15px 24px;background:#d8b957;color:#142017;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 12px 30px #0003}
+button:hover{transform:translateY(-2px)}
+#game{display:none}
+.candles{display:flex;justify-content:center;gap:10px;margin:18px 0 6px}
+.candle{font-size:38px;cursor:pointer;transition:.15s;filter:drop-shadow(0 0 7px #ffcf70)}
+.candle.out{filter:grayscale(1);opacity:.35;transform:scale(.9)}
+.hint{font-size:13px;color:#a9c8ba}.status{min-height:28px;margin-top:12px;color:#d8b957;font-weight:800}
+.stickers{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0}
+.sticker{padding:10px 15px;border-radius:999px;background:#fff;color:#075c3d;font-weight:900;box-shadow:0 7px 20px #0003;transform:rotate(var(--r))}
+.reveal{display:none;margin-top:25px;padding-top:25px;border-top:1px solid #ffffff20}
+.reveal h2{font-size:38px;margin:0 0 10px}.reveal p{line-height:1.7;color:#d6e9df}
+.celebration{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.particle{position:absolute;font-size:24px;animation:fall 3s linear forwards}
+@keyframes fall{from{transform:translateY(-60px) rotate(0);opacity:1}to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.jet{position:absolute;left:-180px;top:25%;z-index:2;font-size:74px;animation:fly 7s linear infinite;filter:drop-shadow(0 12px 10px #0005)}
+.jet:after{content:"";position:absolute;right:75px;top:44px;width:230px;height:45px;
+background:linear-gradient(90deg,rgba(255,255,255,.8),rgba(255,255,255,.45),rgba(20,160,100,.25),transparent);
+filter:blur(8px);transform:skewX(-12deg);z-index:-1}
+@keyframes fly{0%{left:-180px;top:28%;transform:rotate(-4deg)}48%{left:55%;top:20%;transform:rotate(2deg)}100%{left:110%;top:12%;transform:rotate(5deg)}}
+.bottom{margin-top:30px;color:#8eb3a3;font-size:12px;letter-spacing:1px}
+@media(max-width:600px){.flag{transform:scale(.65) rotate(-5deg)}.f2{transform:scale(.5) rotate(6deg)}.jet{font-size:58px}.jet:after{width:150px}}
+</style>
+</head>
+<body>
+<div class="scene">
+<div class="stars"></div><div class="flag f1"></div><div class="flag f2"></div>
+<div class="jet">✈️</div>
+<div class="wrap">
+<div class="top">14 August · Independence Day</div>
+<h1>Pakistan<br><span>Zindabad 🇵🇰</span></h1>
+<div class="from">A special Independence Day wish from <b>SHANI</b> 💚</div>
+
+<div class="card" id="intro">
+<div class="cake">🎂</div>
+<div class="message">A little celebration is waiting for you.<br>Tap below and make a wish.</div>
+<br><button onclick="openGame()">OPEN THE SURPRISE ✨</button>
+<div class="stickers"><div class="sticker" style="--r:-4deg">🇵🇰 Proud Pakistani</div><div class="sticker" style="--r:3deg">💚 Dil Se</div><div class="sticker" style="--r:-2deg">✨ Freedom</div></div>
+</div>
+
+<div class="card" id="game">
+<div class="top">Make Your Wish</div>
+<h2 style="font-size:34px;margin:12px 0">Blow the 3 Candles 🕯️</h2>
+<div class="hint">Tap each candle to blow it out.</div>
+<div class="candles" id="candles"></div>
+<div class="status" id="status">14 candles remaining</div>
+<div class="reveal" id="reveal">
+<h2>Happy Independence Day! 🇵🇰</h2>
+<p>May Pakistan always shine brighter, and may every new day bring peace, happiness and success.</p>
+<p><b>Pakistan Zindabad — with love, SHANI 💚</b></p>
+<button onclick="celebrate()">🇵🇰 CELEBRATE!</button>
+</div>
+</div>
+<div class="bottom">Made with green, white & a little Independence Day magic.</div>
+</div>
+<div class="celebration" id="celebration"></div>
+</div>
+<script>
+function openGame(){
+ document.getElementById('intro').style.display='none';
+ document.getElementById('game').style.display='block';
+ const box=document.getElementById('candles');
+ for(let i=0;i<3;i++){
+  const c=document.createElement('div');c.className='candle';c.textContent='🕯️';
+  c.onclick=()=>blow(c);box.appendChild(c);
+ }
+}
+let left=3;
+function blow(c){
+ if(c.classList.contains('out'))return;
+ c.classList.add('out');c.textContent='💨';left--;
+ document.getElementById('status').textContent=left+' candle'+(left===1?'':'s')+' remaining';
+ if(left===0){
+  document.getElementById('status').textContent='Wish unlocked! ✨';
+  document.getElementById('reveal').style.display='block';
+  celebrate();
+ }
+}
+function celebrate(){
+ const box=document.getElementById('celebration');
+ const icons=['🇵🇰','💚','✨','⭐','🎉','🤍','🌙'];
+ for(let i=0;i<45;i++){
+  const p=document.createElement('div');p.className='particle';
+  p.textContent=icons[Math.floor(Math.random()*icons.length)];
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDelay=Math.random()*1.2+'s';
+  p.style.fontSize=(16+Math.random()*18)+'px';
+  box.appendChild(p);setTimeout(()=>p.remove(),4500);
+ }
+}
+</script>
+</body>
+</html>
